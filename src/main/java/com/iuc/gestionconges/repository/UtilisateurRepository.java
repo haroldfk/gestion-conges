@@ -1,0 +1,10 @@
+package com.iuc.gestionconges.repository;
+
+import com.iuc.gestionconges.model.Utilisateur;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> {
+    Utilisateur findByEmail(String email);
+
+    Utilisateur findByEmailAndMotDePasse(String email, String motDePasse);
+}
