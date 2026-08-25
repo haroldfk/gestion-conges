@@ -1,5 +1,7 @@
 package com.iuc.gestionconges.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -17,6 +19,7 @@ public class Utilisateur {
     private String role; // Par exemple : "ADMIN", "EMPLOYE"
 
     @OneToMany(mappedBy = "utilisateur", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private List<DemandeConge> demandesConge;
 
     // Getters et setters
@@ -52,6 +55,7 @@ public class Utilisateur {
         this.email = email;
     }
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     public String getMotDePasse() {
         return motDePasse;
     }

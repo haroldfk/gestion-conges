@@ -14,8 +14,7 @@
 <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
     <h2>Espace Admin</h2>
     <ul>
-        <li><a th:href="@{/utilisateurs}">Gérer les utilisateurs</a></li>
-        <li><a th:href="@{/demandes}">Voir toutes les demandes</a></li>
+        <li><a th:href="@{/api/utilisateurs}">Gérer les utilisateurs</a></li>
     </ul>
 
     <h3>Liste des demandes</h3>
@@ -54,9 +53,28 @@
 <div th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}">
     <h2>Espace Employé</h2>
     <ul>
-        <li><a th:href="@{/demandes}">Faire une demande de congé</a></li>
-        <li><a th:href="@{/mes-demandes}">Mes demandes</a></li>
+        <li><a th:href="@{/demande/nouvelle}">Faire une demande de congé</a></li>
     </ul>
+
+    <h3>Mes demandes</h3>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Motif</th>
+            <th>Statut</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="demande : ${demandes}">
+            <td th:text="${demande.dateDebut}"></td>
+            <td th:text="${demande.dateFin}"></td>
+            <td th:text="${demande.motif}"></td>
+            <td th:text="${demande.statut}"></td>
+        </tr>
+        </tbody>
+    </table>
 </div>
 
 <p><a th:href="@{/logout}">Se déconnecter</a></p>

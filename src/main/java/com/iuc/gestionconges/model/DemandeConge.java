@@ -1,5 +1,6 @@
 package com.iuc.gestionconges.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -20,6 +21,7 @@ public class DemandeConge {
 
     @ManyToOne
     @JoinColumn(name = "utilisateur_id")
+    @JsonBackReference
     private Utilisateur utilisateur;
 
     @Transient

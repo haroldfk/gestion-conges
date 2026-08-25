@@ -18,10 +18,10 @@ public class CustomSuccessHandler implements AuthenticationSuccessHandler {
                                         Authentication authentication) throws IOException, ServletException {
 
         for (GrantedAuthority auth : authentication.getAuthorities()) {
-            if (auth.getAuthority().equals("ADMIN")) {
+            if (auth.getAuthority().equals("ROLE_ADMIN")) {
                 response.sendRedirect("/dashboard"); // Redirection admin
                 return;
-            } else if (auth.getAuthority().equals("EMPLOYE")) {
+            } else if (auth.getAuthority().equals("ROLE_EMPLOYE")) {
                 response.sendRedirect("/dashboard"); // Redirection employé (même page ici)
                 return;
             }
@@ -31,4 +31,3 @@ public class CustomSuccessHandler implements AuthenticationSuccessHandler {
         response.sendRedirect("/login?error");
     }
 }
-
