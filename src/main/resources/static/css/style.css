@@ -1,0 +1,582 @@
+/* =========================================================
+   Gestion des congés : feuille de style principale
+   ========================================================= */
+
+/* ---------- Couleurs et réglages communs ---------- */
+:root {
+    --primaire: #4f46e5;          /* indigo : boutons, liens */
+    --primaire-fonce: #3730a3;
+    --primaire-clair: #eef2ff;
+    --fond: #f4f6fb;              /* fond de page */
+    --carte: #ffffff;             /* fond des cartes */
+    --texte: #1e1b4b;             /* texte principal */
+    --texte-doux: #64748b;        /* texte secondaire */
+    --bordure: #e2e8f0;
+
+    --attente: #b45309;           /* statut en attente */
+    --attente-fond: #fef3c7;
+    --accepte: #047857;           /* statut accepté */
+    --accepte-fond: #d1fae5;
+    --refuse: #b91c1c;            /* statut refusé */
+    --refuse-fond: #fee2e2;
+
+    --rayon: 14px;
+    --ombre: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+a {
+    color: var(--primaire);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* ---------- Barre du haut ---------- */
+.topbar {
+    background: var(--carte);
+    border-bottom: 1px solid var(--bordure);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar-contenu {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--texte);
+}
+
+.logo-icone {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primaire), #7c3aed);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.utilisateur {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primaire-clair);
+    color: var(--primaire);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.utilisateur-infos {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.utilisateur-infos small {
+    color: var(--texte-doux);
+}
+
+/* ---------- Mise en page ---------- */
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px 56px;
+}
+
+.entete-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.entete-page h1 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.entete-page p {
+    margin: 6px 0 0;
+    color: var(--texte-doux);
+}
+
+.carte {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.carte-entete {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--bordure);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.carte-entete h2 {
+    font-size: 17px;
+}
+
+.carte-entete span {
+    color: var(--texte-doux);
+    font-size: 14px;
+}
+
+/* ---------- Statistiques ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stat-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex: none;
+}
+
+.stat-valeur {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.stat-label {
+    color: var(--texte-doux);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.stat-total .stat-icone   { background: var(--primaire-clair); color: var(--primaire); }
+.stat-attente .stat-icone { background: var(--attente-fond); color: var(--attente); }
+.stat-accepte .stat-icone { background: var(--accepte-fond); color: var(--accepte); }
+.stat-refuse .stat-icone  { background: var(--refuse-fond); color: var(--refuse); }
+
+/* ---------- Tableaux ---------- */
+.tableau-conteneur {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texte-doux);
+    background: #f8fafc;
+    padding: 12px 24px;
+}
+
+td {
+    padding: 16px 24px;
+    border-top: 1px solid var(--bordure);
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #fafbff;
+}
+
+.employe {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.employe .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+}
+
+.periode {
+    white-space: nowrap;
+}
+
+.vide {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--texte-doux);
+}
+
+/* ---------- Badges de statut ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge-en_attente { background: var(--attente-fond); color: var(--attente); }
+.badge-accepte,
+.badge-acceptee   { background: var(--accepte-fond); color: var(--accepte); }
+.badge-refusee,
+.badge-rejete     { background: var(--refuse-fond); color: var(--refuse); }
+
+/* ---------- Boutons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primaire {
+    background: var(--primaire);
+    color: #fff;
+}
+
+.btn-primaire:hover {
+    background: var(--primaire-fonce);
+}
+
+.btn-clair {
+    background: var(--carte);
+    color: var(--texte);
+    border-color: var(--bordure);
+}
+
+.btn-clair:hover {
+    background: #f1f5f9;
+}
+
+.btn-petit {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.btn-accepter {
+    background: var(--accepte-fond);
+    color: var(--accepte);
+}
+
+.btn-accepter:hover {
+    background: #a7f3d0;
+}
+
+.btn-rejeter {
+    background: var(--carte);
+    color: var(--refuse);
+    border-color: #fecaca;
+}
+
+.btn-rejeter:hover {
+    background: var(--refuse-fond);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.btn-bloc {
+    width: 100%;
+    padding: 13px 18px;
+}
+
+/* ---------- Formulaires ---------- */
+.champ {
+    margin-bottom: 18px;
+}
+
+.champ label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font: inherit;
+    color: var(--texte);
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primaire);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.message {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.message-erreur { background: var(--refuse-fond); color: var(--refuse); }
+.message-succes { background: var(--accepte-fond); color: var(--accepte); }
+
+/* ---------- Pages de connexion / inscription ---------- */
+.auth {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.auth-visuel {
+    background: linear-gradient(150deg, #312e81 0%, var(--primaire) 55%, #7c3aed 100%);
+    color: #fff;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-visuel::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    right: -120px;
+    bottom: -120px;
+}
+
+.auth-visuel .logo {
+    color: #fff;
+}
+
+.auth-visuel .logo-icone {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.auth-visuel h1 {
+    font-size: 38px;
+    font-weight: 800;
+    max-width: 14ch;
+    margin-bottom: 14px;
+}
+
+.auth-visuel p {
+    color: #e0e7ff;
+    max-width: 40ch;
+    margin: 0;
+}
+
+/* Petit calendrier décoratif */
+.calendrier {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 18px;
+    width: 280px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+.calendrier span {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.calendrier .conge {
+    background: #a5b4fc;
+}
+
+.calendrier .conge-valide {
+    background: #6ee7b7;
+}
+
+.auth-formulaire {
+    display: grid;
+    place-items: center;
+    padding: 48px 24px;
+    background: var(--carte);
+}
+
+.auth-boite {
+    width: 100%;
+    max-width: 380px;
+}
+
+.auth-boite h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.auth-boite .sous-titre {
+    color: var(--texte-doux);
+    margin: 0 0 28px;
+}
+
+.auth-bas {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--texte-doux);
+}
+
+/* ---------- Page « nouvelle demande » ---------- */
+.formulaire-demande {
+    max-width: 620px;
+}
+
+.formulaire-demande form {
+    padding: 24px;
+}
+
+.boutons-formulaire {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 800px) {
+    .auth {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visuel {
+        padding: 32px 24px;
+        gap: 28px;
+    }
+
+    .calendrier {
+        display: none;
+    }
+
+    .utilisateur-infos {
+        display: none;
+    }
+
+    .deux-colonnes {
+        grid-template-columns: 1fr;
+    }
+
+    th,
+    td {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

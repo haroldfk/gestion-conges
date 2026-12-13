@@ -1,28 +1,61 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Connexion</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion · Gestion des congés</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Connexion</h1>
+<div class="auth">
 
-<form th:action="@{/login}" method="post">
-  <label>Email :</label>
-  <input type="text" name="username" required><br>
+    <!-- Partie gauche : présentation -->
+    <div class="auth-visuel">
+        <div class="logo"><span class="logo-icone">✈</span> Gestion des congés</div>
 
-  <label>Mot de passe :</label>
-  <input type="password" name="password" required><br><br>
+        <div>
+            <h1>Vos congés, simplement.</h1>
+            <p>Faites vos demandes en quelques clics et suivez leur validation en temps réel.</p>
+        </div>
 
-  <button type="submit">Se connecter</button>
-</form>
+        <!-- Calendrier décoratif : les cases colorées représentent des congés -->
+        <div class="calendrier" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span class="conge"></span><span class="conge"></span><span class="conge"></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span class="conge-valide"></span><span class="conge-valide"></span><span></span><span></span>
+        </div>
+    </div>
 
-<!-- Message d’erreur -->
-<div th:if="${param.error}" style="color: red;">Email ou mot de passe incorrect.</div>
-<div th:if="${param.logout}" style="color: green;">Déconnexion réussie.</div>
+    <!-- Partie droite : formulaire -->
+    <div class="auth-formulaire">
+        <div class="auth-boite">
+            <h2>Connexion</h2>
+            <p class="sous-titre">Content de vous revoir ! Connectez-vous à votre espace.</p>
 
-<p>Pas encore de compte ? <a th:href="@{/register}">Créer un compte</a></p>
+            <div th:if="${param.error}" class="message message-erreur">Email ou mot de passe incorrect.</div>
+            <div th:if="${param.logout}" class="message message-succes">Déconnexion réussie.</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="champ">
+                    <label for="username">Email</label>
+                    <input type="text" id="username" name="username" placeholder="prenom.nom@entreprise.fr" required>
+                </div>
+
+                <div class="champ">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primaire btn-bloc">Se connecter</button>
+            </form>
+
+            <p class="auth-bas">Pas encore de compte ? <a th:href="@{/register}">Créer un compte</a></p>
+        </div>
+    </div>
+
+</div>
 </body>
 </html>
-

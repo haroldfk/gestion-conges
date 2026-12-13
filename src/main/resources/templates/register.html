@@ -1,38 +1,79 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Créer un compte</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Créer un compte · Gestion des congés</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h2>Créer un compte</h2>
+<div class="auth">
 
-<form th:action="@{/register}" method="post">
-    <label>Nom:</label>
-    <input type="text" name="nom" required><br>
+    <!-- Partie gauche : présentation -->
+    <div class="auth-visuel">
+        <div class="logo"><span class="logo-icone">✈</span> Gestion des congés</div>
 
-    <label>Prénom:</label>
-    <input type="text" name="prenom" required><br>
+        <div>
+            <h1>Rejoignez votre équipe.</h1>
+            <p>Créez votre compte pour envoyer vos demandes de congés ou les valider.</p>
+        </div>
 
-    <label>Email:</label>
-    <input type="email" name="email" required><br>
+        <div class="calendrier" aria-hidden="true">
+            <span></span><span></span><span class="conge-valide"></span><span class="conge-valide"></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span class="conge"></span><span class="conge"></span><span class="conge"></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
 
-    <label>Mot de passe:</label>
-    <input type="password" name="motDePasse" required><br>
+    <!-- Partie droite : formulaire -->
+    <div class="auth-formulaire">
+        <div class="auth-boite">
+            <h2>Créer un compte</h2>
+            <p class="sous-titre">Quelques informations et c'est parti.</p>
 
-    <label>Rôle:</label>
-    <select name="role" required>
-        <option value="EMPLOYE">Employé</option>
-        <option value="ADMIN">Admin</option>
-    </select><br>
+            <div th:if="${message}" th:text="${message}" class="message message-succes"></div>
+            <div th:if="${error}" th:text="${error}" class="message message-erreur"></div>
 
-    <button type="submit">S'inscrire</button>
-</form>
+            <form th:action="@{/register}" method="post">
+                <div class="deux-colonnes">
+                    <div class="champ">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="champ">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+                </div>
 
-<p th:if="${message}" th:text="${message}" style="color:green;"></p>
-<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+                <div class="champ">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="prenom.nom@entreprise.fr" required>
+                </div>
 
-<p><a th:href="@{/login}">Se connecter</a></p>
+                <div class="champ">
+                    <label for="motDePasse">Mot de passe</label>
+                    <input type="password" id="motDePasse" name="motDePasse" required>
+                </div>
+
+                <div class="champ">
+                    <label for="role">Rôle</label>
+                    <select id="role" name="role" required>
+                        <option value="EMPLOYE">Employé</option>
+                        <option value="ADMIN">Administrateur</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primaire btn-bloc">S'inscrire</button>
+            </form>
+
+            <p class="auth-bas">Déjà inscrit ? <a th:href="@{/login}">Se connecter</a></p>
+        </div>
+    </div>
+
+</div>
 </body>
 </html>

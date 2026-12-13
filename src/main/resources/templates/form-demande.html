@@ -1,21 +1,56 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Nouvelle Demande de Congé</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nouvelle demande · Gestion des congés</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h2>Soumettre une nouvelle demande de congé</h2>
-<form th:action="@{/demande/nouvelle}" th:object="${demande}" method="post">
-    <label>Date de début :</label>
-    <input type="date" th:field="*{dateDebut}" required/><br/>
 
-    <label>Date de fin :</label>
-    <input type="date" th:field="*{dateFin}" required/><br/>
+<!-- Barre du haut -->
+<header class="topbar">
+    <div class="topbar-contenu">
+        <div class="logo"><span class="logo-icone">✈</span> Gestion des congés</div>
+        <a th:href="@{/dashboard}" class="btn btn-clair btn-petit">← Retour au tableau de bord</a>
+    </div>
+</header>
 
-    <label>Motif :</label>
-    <textarea th:field="*{motif}" required></textarea><br/>
+<main class="page">
+    <div class="entete-page">
+        <div>
+            <h1>Nouvelle demande de congé</h1>
+            <p>Choisissez vos dates et indiquez le motif. L'administrateur pourra ensuite l'accepter ou la refuser.</p>
+        </div>
+    </div>
 
-    <button type="submit">Soumettre</button>
-</form>
+    <div class="carte formulaire-demande">
+        <form th:action="@{/demande/nouvelle}" th:object="${demande}" method="post">
+            <div class="deux-colonnes">
+                <div class="champ">
+                    <label for="dateDebut">Date de début</label>
+                    <input type="date" id="dateDebut" th:field="*{dateDebut}" required/>
+                </div>
+                <div class="champ">
+                    <label for="dateFin">Date de fin</label>
+                    <input type="date" id="dateFin" th:field="*{dateFin}" required/>
+                </div>
+            </div>
+
+            <div class="champ">
+                <label for="motif">Motif</label>
+                <textarea id="motif" th:field="*{motif}" placeholder="Ex. : vacances en famille, rendez-vous personnel…" required></textarea>
+            </div>
+
+            <div class="boutons-formulaire">
+                <a th:href="@{/dashboard}" class="btn btn-clair">Annuler</a>
+                <button type="submit" class="btn btn-primaire">Envoyer la demande</button>
+            </div>
+        </form>
+    </div>
+</main>
+
 </body>
 </html>

@@ -1,82 +1,217 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Tableau de bord</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord · Gestion des congés</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Bienvenue, <span th:text="${#authentication.name}">Utilisateur</span> !</h1>
 
-<p>Rôle : <span th:text="${#authentication.authorities[0].authority}">Rôle</span></p>
+<!-- Barre du haut -->
+<header class="topbar">
+    <div class="topbar-contenu">
+        <div class="logo"><span class="logo-icone">✈</span> Gestion des congés</div>
 
-<!-- Section visible uniquement pour les ADMIN -->
-<div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
-    <h2>Espace Admin</h2>
-    <ul>
-        <li><a th:href="@{/api/utilisateurs}">Gérer les utilisateurs</a></li>
-    </ul>
+        <div class="utilisateur">
+            <span class="avatar"
+                  th:text="${#strings.substring(utilisateur.prenom, 0, 1) + #strings.substring(utilisateur.nom, 0, 1)}">AB</span>
+            <div class="utilisateur-infos">
+                <strong th:text="${utilisateur.prenom + ' ' + utilisateur.nom}">Prénom Nom</strong>
+                <small th:text="${utilisateur.role == 'ADMIN'} ? 'Administrateur' : 'Employé'">Rôle</small>
+            </div>
+            <a th:href="@{/logout}" class="btn btn-clair btn-petit">Se déconnecter</a>
+        </div>
+    </div>
+</header>
 
-    <h3>Liste des demandes</h3>
-    <table border="1">
-        <thead>
-        <tr>
-            <th>Employé</th>
-            <th>Date début</th>
-            <th>Date fin</th>
-            <th>Motif</th>
-            <th>Statut</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="demande : ${demandes}">
-            <td th:text="${demande.utilisateur.nom + ' ' + demande.utilisateur.prenom}"></td>
-            <td th:text="${demande.dateDebut}"></td>
-            <td th:text="${demande.dateFin}"></td>
-            <td th:text="${demande.motif}"></td>
-            <td th:text="${demande.statut}"></td>
-            <td>
-                <form th:action="@{'/dashboard/demande/' + ${demande.id} + '/accepter'}" method="post" style="display:inline;">
-                    <button type="submit">Accepter</button>
-                </form>
-                <form th:action="@{'/dashboard/demande/' + ${demande.id} + '/rejeter'}" method="post" style="display:inline;">
-                    <button type="submit">Rejeter</button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-</div>
+<main class="page">
 
-<!-- Section visible uniquement pour les EMPLOYE -->
-<div th:if="${#authorization.expression('hasRole(''EMPLOYE'')')}">
-    <h2>Espace Employé</h2>
-    <ul>
-        <li><a th:href="@{/demande/nouvelle}">Faire une demande de congé</a></li>
-    </ul>
+    <!-- ===================== ESPACE ADMIN ===================== -->
+    <div th:if="${utilisateur.role == 'ADMIN'}">
 
-    <h3>Mes demandes</h3>
-    <table border="1">
-        <thead>
-        <tr>
-            <th>Date début</th>
-            <th>Date fin</th>
-            <th>Motif</th>
-            <th>Statut</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="demande : ${demandes}">
-            <td th:text="${demande.dateDebut}"></td>
-            <td th:text="${demande.dateFin}"></td>
-            <td th:text="${demande.motif}"></td>
-            <td th:text="${demande.statut}"></td>
-        </tr>
-        </tbody>
-    </table>
-</div>
+        <div class="entete-page">
+            <div>
+                <h1 th:text="'Bonjour ' + ${utilisateur.prenom} + ' 👋'">Bonjour</h1>
+                <p>Voici les demandes de congés de votre équipe.</p>
+            </div>
+        </div>
 
-<p><a th:href="@{/logout}">Se déconnecter</a></p>
+        <!-- Chiffres clés -->
+        <div class="stats">
+            <div class="carte stat stat-total">
+                <div class="stat-icone">📋</div>
+                <div>
+                    <div class="stat-valeur" th:text="${#lists.size(demandes)}">0</div>
+                    <div class="stat-label">Demandes au total</div>
+                </div>
+            </div>
+            <div class="carte stat stat-attente">
+                <div class="stat-icone">⏳</div>
+                <div>
+                    <div class="stat-valeur" th:text="${#lists.size(demandes.?[statut.name() == 'EN_ATTENTE'])}">0</div>
+                    <div class="stat-label">En attente</div>
+                </div>
+            </div>
+            <div class="carte stat stat-accepte">
+                <div class="stat-icone">✔</div>
+                <div>
+                    <div class="stat-valeur" th:text="${#lists.size(demandes.?[statut.name() == 'ACCEPTEE' or statut.name() == 'ACCEPTE'])}">0</div>
+                    <div class="stat-label">Acceptées</div>
+                </div>
+            </div>
+            <div class="carte stat stat-refuse">
+                <div class="stat-icone">✖</div>
+                <div>
+                    <div class="stat-valeur" th:text="${#lists.size(demandes.?[statut.name() == 'REFUSEE' or statut.name() == 'REJETE'])}">0</div>
+                    <div class="stat-label">Refusées</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Liste des demandes -->
+        <div class="carte">
+            <div class="carte-entete">
+                <h2>Toutes les demandes</h2>
+                <a th:href="@{/api/utilisateurs}">Gérer les utilisateurs →</a>
+            </div>
+
+            <div class="tableau-conteneur">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Employé</th>
+                        <th>Période</th>
+                        <th>Motif</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="demande : ${demandes}">
+                        <td>
+                            <div class="employe">
+                                <span class="avatar"
+                                      th:text="${#strings.substring(demande.utilisateur.prenom, 0, 1) + #strings.substring(demande.utilisateur.nom, 0, 1)}">AB</span>
+                                <span th:text="${demande.utilisateur.prenom + ' ' + demande.utilisateur.nom}">Nom</span>
+                            </div>
+                        </td>
+                        <td class="periode"
+                            th:text="${#temporals.format(demande.dateDebut, 'dd/MM/yyyy')} + ' → ' + ${#temporals.format(demande.dateFin, 'dd/MM/yyyy')}">
+                            01/01/2027 → 05/01/2027
+                        </td>
+                        <td th:text="${demande.motif}">Motif</td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(demande.statut.name())}"
+                                  th:switch="${demande.statut.name()}">
+                                <span th:case="'EN_ATTENTE'">En attente</span>
+                                <span th:case="'ACCEPTEE'">Acceptée</span>
+                                <span th:case="'ACCEPTE'">Acceptée</span>
+                                <span th:case="*">Refusée</span>
+                            </span>
+                        </td>
+                        <td>
+                            <!-- Les boutons ne s'affichent que pour les demandes pas encore traitées -->
+                            <div class="actions" th:if="${demande.statut.name() == 'EN_ATTENTE'}">
+                                <form th:action="@{'/dashboard/demande/' + ${demande.id} + '/accepter'}" method="post">
+                                    <button type="submit" class="btn btn-petit btn-accepter">Accepter</button>
+                                </form>
+                                <form th:action="@{'/dashboard/demande/' + ${demande.id} + '/rejeter'}" method="post">
+                                    <button type="submit" class="btn btn-petit btn-rejeter">Rejeter</button>
+                                </form>
+                            </div>
+                            <span th:unless="${demande.statut.name() == 'EN_ATTENTE'}" class="stat-label">Traitée</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(demandes)}">
+                        <td colspan="5" class="vide">Aucune demande pour le moment.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== ESPACE EMPLOYÉ ===================== -->
+    <div th:if="${utilisateur.role == 'EMPLOYE'}">
+
+        <div class="entete-page">
+            <div>
+                <h1 th:text="'Bonjour ' + ${utilisateur.prenom} + ' 👋'">Bonjour</h1>
+                <p>Suivez vos demandes de congés et faites-en de nouvelles.</p>
+            </div>
+            <a th:href="@{/demande/nouvelle}" class="btn btn-primaire">+ Nouvelle demande</a>
+        </div>
+
+        <!-- Chiffres clés -->
+        <div class="stats">
+            <div class="carte stat stat-attente">
+                <div class="stat-icone">⏳</div>
+                <div>
+                    <div class="stat-valeur" th:text="${#lists.size(demandes.?[statut.name() == 'EN_ATTENTE'])}">0</div>
+                    <div class="stat-label">En attente</div>
+                </div>
+            </div>
+            <div class="carte stat stat-accepte">
+                <div class="stat-icone">✔</div>
+                <div>
+                    <div class="stat-valeur" th:text="${#lists.size(demandes.?[statut.name() == 'ACCEPTEE' or statut.name() == 'ACCEPTE'])}">0</div>
+                    <div class="stat-label">Acceptées</div>
+                </div>
+            </div>
+            <div class="carte stat stat-refuse">
+                <div class="stat-icone">✖</div>
+                <div>
+                    <div class="stat-valeur" th:text="${#lists.size(demandes.?[statut.name() == 'REFUSEE' or statut.name() == 'REJETE'])}">0</div>
+                    <div class="stat-label">Refusées</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mes demandes -->
+        <div class="carte">
+            <div class="carte-entete">
+                <h2>Mes demandes</h2>
+                <span th:text="${#lists.size(demandes)} + ' demande(s)'">0 demande(s)</span>
+            </div>
+
+            <div class="tableau-conteneur">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Période</th>
+                        <th>Motif</th>
+                        <th>Statut</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="demande : ${demandes}">
+                        <td class="periode"
+                            th:text="${#temporals.format(demande.dateDebut, 'dd/MM/yyyy')} + ' → ' + ${#temporals.format(demande.dateFin, 'dd/MM/yyyy')}">
+                            01/01/2027 → 05/01/2027
+                        </td>
+                        <td th:text="${demande.motif}">Motif</td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(demande.statut.name())}"
+                                  th:switch="${demande.statut.name()}">
+                                <span th:case="'EN_ATTENTE'">En attente</span>
+                                <span th:case="'ACCEPTEE'">Acceptée</span>
+                                <span th:case="'ACCEPTE'">Acceptée</span>
+                                <span th:case="*">Refusée</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(demandes)}">
+                        <td colspan="3" class="vide">Vous n'avez encore fait aucune demande.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
 </body>
 </html>
